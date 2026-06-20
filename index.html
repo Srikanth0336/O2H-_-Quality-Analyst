@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA Jobs - Quality Assurance Job Portal</title>
+    <meta name="description" content="Find your dream QA and testing job on QA Jobs. Explore thousands of job opportunities.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Inline styles for quick rendering and guaranteed loading -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" id="logo-link">QA<span>Jobs</span></a>
+            <div class="nav-links">
+                <a href="#search-section" class="nav-link" id="nav-find-jobs">Find Jobs</a>
+                <a href="#dashboard-section" class="nav-link hide-logged-out" id="nav-dashboard" style="display: none;">My Dashboard</a>
+                <button class="btn btn-secondary" id="theme-toggle-btn" title="Toggle Dark/Light Mode" style="padding: 0.5rem; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid var(--border);">🌙</button>
+                <button class="btn btn-secondary" id="login-nav-btn">Log In</button>
+                <button class="btn btn-primary" id="register-nav-btn">Register</button>
+                <div class="user-profile hide-logged-out" id="user-profile-widget" style="display: none;">
+                    <span class="user-avatar" id="avatar-letters">JD</span>
+                    <div class="profile-dropdown">
+                        <p class="dropdown-name" id="dropdown-user-name">John Doe</p>
+                        <p class="dropdown-email" id="dropdown-user-email">test@gmail.com</p>
+                        <hr>
+                        <button class="dropdown-item" id="logout-btn">Log Out</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Hero and Search Section -->
+    <header class="hero" id="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title" id="main-heading">Discover Your Next <span>QA & Testing Job</span></h1>
+            <p class="hero-subtitle">Explore premium job listings in Quality Assurance, Automation, and Testing.</p>
+        </div>
+
+        <!-- Search Bar Component -->
+        <div class="search-container" id="search-card">
+            <div class="search-inputs">
+                <div class="input-wrapper">
+                    <span class="input-icon">🔍</span>
+                    <input type="text" id="search-keyword" placeholder="Job title, keywords, or company...">
+                </div>
+                <div class="input-divider"></div>
+                <div class="input-wrapper">
+                    <span class="input-icon">📍</span>
+                    <input type="text" id="search-location" placeholder="City, state, or Remote...">
+                </div>
+                <button class="btn btn-primary" id="search-submit-btn">Search Jobs</button>
+            </div>
+            <div class="search-preferences hide-logged-out" id="search-prefs-row" style="display: none; margin-top: 0.75rem; text-align: left; padding: 0.5rem 1rem 0 1rem; border-top: 1px solid var(--border);">
+                <label style="font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; color: var(--primary);">
+                    <input type="checkbox" id="match-prefs-checkbox">
+                    Filter by my job preferences: <span id="user-pref-summary" style="font-weight: 400; color: var(--text-muted);">None</span>
+                </label>
+            </div>
+        </div>
+    </header>
+
+    <!-- Job Board & Dashboard Section -->
+    <main class="container" id="main-content">
+        <!-- Error Alert / Info Box -->
+        <div class="alert-box" id="error-alert" style="display: none;">
+            <span class="alert-icon">⚠️</span>
+            <div class="alert-content">
+                <h4 id="alert-title">System Error</h4>
+                <p id="alert-message">Something went wrong.</p>
+            </div>
+            <button class="alert-close" id="alert-close-btn">&times;</button>
+        </div>
+
+        <!-- Dashboard Section (Hidden by Default) -->
+        <section class="dashboard-section hide-logged-out" id="dashboard-section" style="display: none;">
+            <div class="section-header">
+                <h2>My Submitted Applications</h2>
+                <p class="section-subtitle">Track the status of your applications in real-time.</p>
+            </div>
+            <div class="dashboard-grid" id="dashboard-applications-list">
+                <p class="empty-state-text" id="no-applications-text">You haven't applied to any jobs yet.</p>
+            </div>
+        </section>
+
+        <!-- Job Openings Grid -->
+        <section class="jobs-section" id="jobs-list-section">
+            <div class="section-header">
+                <h2>Featured Opportunities</h2>
+                <p class="section-subtitle">Hand-picked jobs updated hourly.</p>
+            </div>
+            <div class="jobs-grid" id="jobs-grid-container">
+                <!-- Job Cards will be populated dynamically -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer-section">
+        <p>&copy; 2026 QA Jobs Inc. Developed for QA Validation & Testing.</p>
+    </footer>
+
+    <!-- QA INTERACTIVE CONTROL PANEL (AESTHETIC FLOATING WIDGET) -->
+    <div class="qa-control-panel" id="qa-panel">
+        <div class="qa-panel-header" id="qa-panel-toggle">
+            <span class="qa-panel-title">🛠️ QA Tester Playground</span>
+            <span class="qa-toggle-icon" id="qa-toggle-arrow">▲</span>
+        </div>
+        <div class="qa-panel-content" id="qa-panel-body">
+            <p class="qa-panel-desc">Simulate the buggy environment to reproduce the defect reports from your documents.</p>
+            
+            <div class="control-group">
+                <label class="switch-label">
+                    <span>Bug Mode (Active Defects)</span>
+                    <input type="checkbox" id="bug-mode-switch" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="bug-guide">
+                <h5>Bugs Active when enabled:</h5>
+                <ul>
+                    <li><strong>BUG001:</strong> Submit multiple resume files for the same job listing.</li>
+                    <li><strong>BUG002:</strong> Type special characters (e.g. <code>@#$%^&*</code>) in search to simulate a console exception/white crash screen.</li>
+                </ul>
+            </div>
+
+            <div class="recruiter-simulation">
+                <h5>Recruiter Simulation:</h5>
+                <p class="recruiter-desc">Change the status of the first applied job on the dashboard to test UI state updates.</p>
+                <div class="recruiter-controls">
+                    <button class="btn btn-xs" id="sim-reviewed">Mark Reviewed</button>
+                    <button class="btn btn-xs btn-success" id="sim-shortlisted">Shortlist</button>
+                    <button class="btn btn-xs btn-danger" id="sim-rejected">Reject</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN MODAL DIALOG -->
+    <div class="modal-overlay" id="login-modal" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Log In to QA Jobs</h3>
+                <button class="close-btn" id="login-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="login-form" onsubmit="event.preventDefault();">
+                    <div class="form-group">
+                        <label for="login-email">Email Address</label>
+                        <input type="text" id="login-email" placeholder="test@gmail.com">
+                        <span class="field-error" id="email-error-msg"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="login-password" placeholder="••••••">
+                            <button type="button" class="pwd-toggle" id="pwd-toggle-btn">👁️</button>
+                        </div>
+                        <span class="field-error" id="password-error-msg"></span>
+                    </div>
+                    <div class="forgot-pwd-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                        <a href="#" id="go-to-register-link" style="color: var(--primary); text-decoration: none; font-size: 0.85rem; font-weight: 500;">Create Account</a>
+                        <a href="#" id="forgot-pwd-link" style="color: var(--text-muted); text-decoration: none; font-size: 0.85rem; font-weight: 500;">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block" id="login-submit-btn">Login</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- REGISTRATION MODAL DIALOG -->
+    <div class="modal-overlay" id="register-modal" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Create an Account</h3>
+                <button class="close-btn" id="register-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="register-form" onsubmit="event.preventDefault();">
+                    <div class="form-group">
+                        <label for="reg-name">Full Name</label>
+                        <input type="text" id="reg-name" placeholder="John Doe">
+                        <span class="field-error" id="reg-name-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">Email Address</label>
+                        <input type="text" id="reg-email" placeholder="john@example.com">
+                        <span class="field-error" id="reg-email-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">Password</label>
+                        <input type="password" id="reg-password" placeholder="Min 6 characters">
+                        <span class="field-error" id="reg-password-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-pref-role">Job Preference (Preferred Role)</label>
+                        <select id="reg-pref-role" style="width: 100%; padding: 0.75rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border); font-family: inherit; font-size: 0.95rem;">
+                            <option value="">-- Select Preference --</option>
+                            <option value="QA Engineer">QA Engineer</option>
+                            <option value="Software Engineer">Software Engineer</option>
+                            <option value="Backend Developer">Backend Developer</option>
+                            <option value="Senior Product Designer">Product Designer</option>
+                        </select>
+                        <span class="field-error" id="reg-pref-error"></span>
+                    </div>
+                    <div style="text-align: left; margin-bottom: 1.5rem;">
+                        <a href="#" id="go-to-login-link" style="color: var(--primary); text-decoration: none; font-size: 0.85rem; font-weight: 500;">Already have an account? Log In</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block" id="register-submit-btn">Register Account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- JOB APPLICATION DETAILS MODAL -->
+    <div class="modal-overlay" id="apply-modal" style="display: none;">
+        <div class="modal-card modal-large">
+            <div class="modal-header">
+                <h3 id="modal-job-title">Job Title</h3>
+                <button class="close-btn" id="apply-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="job-meta-row">
+                    <span class="job-tag" id="modal-job-company">Company</span>
+                    <span class="job-tag" id="modal-job-location">Location</span>
+                    <span class="job-tag" id="modal-job-type">Full Time</span>
+                    <span class="job-tag" id="modal-job-salary">$120k - $140k</span>
+                </div>
+                <div class="job-description">
+                    <h4>Job Description</h4>
+                    <p id="modal-job-desc">Detailed descriptions of role and responsibilities will appear here.</p>
+                </div>
+                <hr class="modal-divider">
+                <div class="application-form" id="application-form-container">
+                    <h4>Submit Application</h4>
+                    <div class="form-group">
+                        <label for="resume-file">Upload Resume (PDF, DOCX - Max 5MB)</label>
+                        <div class="file-upload-zone" id="upload-zone">
+                            <span class="upload-icon">📁</span>
+                            <p id="upload-zone-text">Drag & drop or click to upload file</p>
+                            <input type="file" id="resume-file" style="display: none;">
+                        </div>
+                        <span class="field-error" id="resume-error-msg"></span>
+                    </div>
+                    <button class="btn btn-primary btn-block" id="submit-application-btn">Submit Application</button>
+                </div>
+                <div class="applied-state" id="applied-state-message" style="display: none;">
+                    <div class="success-banner">
+                        <span class="success-icon">✓</span>
+                        <div>
+                            <h5>Already Applied</h5>
+                            <p>You have submitted an application for this position.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Javascript Code -->
+    <script src="index.js"></script>
+</body>
+</html>
